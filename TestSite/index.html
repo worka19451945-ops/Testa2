@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3Dent — Ювілейна Дентальна Діагностика</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6F2;
+    --bg-panel:#FBFBF9;
+    --navy:#0D2436;
+    --navy-2:#132F44;
+    --ink:#101E29;
+    --muted:#6B7680;
+    --brass:#C9A961;
+    --brass-dim:#A98B4D;
+    --scan:#6FA8A3;
+    --line:#DCD8CE;
+    --line-dark:#24485F;
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--brass); color:var(--navy); }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  h1,h2,h3{
+    font-family:'Marcellus', serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    color:var(--navy);
+  }
+  .mono{
+    font-family:'Space Mono', monospace;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--brass-dim);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--brass-dim);
+    display:inline-block;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  :focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,246,242,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:78px;
+  }
+  .logo{
+    font-family:'Marcellus', serif;
+    font-size:22px;
+    color:var(--navy);
+    display:flex; align-items:baseline; gap:6px;
+  }
+  .logo span{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    color:var(--brass-dim);
+    letter-spacing:0.1em;
+  }
+  .nav-links{
+    display:flex; gap:36px;
+    font-size:14px;
+    font-weight:600;
+  }
+  .nav-links a{
+    color:var(--navy);
+    opacity:0.72;
+    transition:opacity 0.2s ease;
+    position:relative;
+  }
+  .nav-links a:hover{ opacity:1; }
+  .nav-cta{
+    display:flex; align-items:center; gap:18px;
+  }
+  .phone-link{
+    font-family:'Space Mono', monospace;
+    font-size:14px;
+    color:var(--navy);
+    white-space:nowrap;
+  }
+  .btn{
+    font-family:'Manrope', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    padding:13px 26px;
+    border-radius:var(--radius);
+    border:1px solid var(--navy);
+    background:var(--navy);
+    color:#F5F6F2;
+    cursor:pointer;
+    transition:transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    display:inline-block;
+  }
+  .btn:hover{ background:var(--navy-2); transform:translateY(-1px); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--navy);
+  }
+  .btn-ghost:hover{ background:var(--navy); color:#F5F6F2; }
+  .btn-brass{
+    background:var(--brass);
+    border-color:var(--brass);
+    color:var(--navy);
+  }
+  .btn-brass:hover{ background:var(--brass-dim); border-color:var(--brass-dim); }
+
+  @media (max-width:860px){
+    .nav-links, .phone-link{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 60px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(34px, 4.4vw, 54px);
+    line-height:1.12;
+    margin:20px 0 24px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--brass-dim);
+  }
+  .hero p.lead{
+    font-size:17px;
+    color:var(--muted);
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+  .hero-actions{
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+  }
+  .rating-badge{
+    display:flex; align-items:center; gap:12px;
+  }
+  .rating-badge .stars{ color:var(--brass); font-size:15px; letter-spacing:2px; }
+  .rating-badge .num{ font-family:'Space Mono', monospace; font-size:14px; color:var(--navy); }
+  .rating-badge .cnt{ font-size:13px; color:var(--muted); }
+
+  /* Signature: layered panoramic scan graphic */
+  .scan-stage{
+    position:relative;
+    aspect-ratio:1/1;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .scan-stage svg{ width:100%; height:100%; }
+  .arc-layer{ fill:none; stroke-linecap:round; }
+  .arc-1{ stroke:var(--line); stroke-width:1; opacity:0.9; }
+  .arc-2{ stroke:var(--scan); stroke-width:1.2; opacity:0.55; }
+  .arc-3{ stroke:var(--brass); stroke-width:1.4; opacity:0.85; }
+  .tick{ stroke:var(--muted); stroke-width:1; opacity:0.5; }
+  .scan-line{
+    position:absolute; left:6%; right:6%; height:1px;
+    background:linear-gradient(90deg, transparent, var(--scan) 20%, var(--brass) 50%, var(--scan) 80%, transparent);
+    box-shadow:0 0 14px 1px rgba(111,168,163,0.55);
+    animation:sweep 4.5s cubic-bezier(.6,0,.4,1) infinite;
+  }
+  @keyframes sweep{
+    0%{ top:8%; opacity:0; }
+    8%{ opacity:1; }
+    50%{ top:88%; opacity:1; }
+    58%{ opacity:0; }
+    100%{ top:8%; opacity:0; }
+  }
+  .scan-caption{
+    position:absolute; bottom:-6px; left:50%; transform:translateX(-50%);
+    font-family:'Space Mono', monospace;
+    font-size:11px; letter-spacing:0.12em;
+    color:var(--muted);
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .scan-stage{ order:-1; max-width:320px; }
+  }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    background:var(--navy);
+    color:#EDEFEA;
+    padding:22px 0;
+  }
+  .trust .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'Space Mono', monospace; font-size:12.5px;
+    letter-spacing:0.05em;
+    color:#B9C4CC;
+    flex-wrap:wrap; gap:12px;
+  }
+  .trust b{ color:#F5F6F2; }
+
+  /* ---------- SECTION shared ---------- */
+  section{ padding:92px 0; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(26px,3vw,36px); margin-top:16px; }
+  .section-head p{ color:var(--muted); margin-top:14px; font-size:15.5px; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--bg-panel);
+    padding:36px 30px;
+    transition:background 0.25s ease;
+  }
+  .service-card:hover{ background:#F1EFE7; }
+  .service-card .tag{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    color:var(--scan);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .service-card h3{
+    font-size:19px;
+    margin:14px 0 10px;
+  }
+  .service-card p{ color:var(--muted); font-size:14.5px; }
+  @media (max-width:860px){ .services-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- PRECISION / SPLIT ---------- */
+  .split{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:72px;
+    align-items:center;
+  }
+  .split-visual{
+    background:var(--navy);
+    aspect-ratio:4/5;
+    position:relative;
+    overflow:hidden;
+    border-radius:var(--radius);
+  }
+  .split-visual svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .stat-row{
+    display:flex; gap:44px; margin-top:38px; flex-wrap:wrap;
+  }
+  .stat b{
+    display:block; font-family:'Marcellus',serif; font-size:32px; color:var(--navy);
+  }
+  .stat span{ font-size:13px; color:var(--muted); }
+  @media (max-width:860px){ .split{ grid-template-columns:1fr; gap:40px; } }
+
+  /* ---------- PROCESS ---------- */
+  .process{
+    background:var(--bg-panel);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .process-list{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .process-item{
+    padding:40px 30px;
+    border-left:1px solid var(--line);
+    position:relative;
+  }
+  .process-item:first-child{ border-left:none; }
+  .process-item .idx{
+    font-family:'Space Mono', monospace;
+    color:var(--brass-dim);
+    font-size:13px;
+  }
+  .process-item h3{ font-size:17px; margin:16px 0 8px; }
+  .process-item p{ font-size:14px; color:var(--muted); }
+  @media (max-width:860px){
+    .process-list{ grid-template-columns:1fr; }
+    .process-item{ border-left:none; border-top:1px solid var(--line); }
+    .process-item:first-child{ border-top:none; }
+  }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{
+    background:var(--navy);
+    color:#F5F6F2;
+    text-align:center;
+    padding:100px 0;
+  }
+  .cta-band h2{ color:#F5F6F2; font-size:clamp(28px,3.6vw,42px); }
+  .cta-band p{ color:#AEB9C0; max-width:52ch; margin:18px auto 34px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy);
+    border-top:1px solid var(--line-dark);
+    color:#B9C4CC;
+    padding:56px 0 34px;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+  }
+  .foot-grid h4{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#7C8A93;
+    margin-bottom:16px;
+  }
+  .foot-grid p, .foot-grid a{
+    font-size:14px;
+    color:#D3D9DC;
+    display:block;
+    margin-bottom:8px;
+  }
+  .foot-bottom{
+    border-top:1px solid var(--line-dark);
+    padding-top:24px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:12.5px; color:#6E7C84;
+    flex-wrap:wrap; gap:10px;
+  }
+  @media (max-width:860px){ .foot-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">3Dent <span>ДІАГНОСТИКА</span></div>
+    <div class="nav-links">
+      <a href="#services">Послуги</a>
+      <a href="#precision">Обладнання</a>
+      <a href="#process">Як це працює</a>
+      <a href="#contacts">Контакти</a>
+    </div>
+    <div class="nav-cta">
+      <a class="phone-link" href="tel:+380960770810">096 077 08 10</a>
+      <a class="btn" href="#contacts">Записатися</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Стоматологічна рентгенографія · Кривий Ріг</div>
+      <h1>Бачимо те,<br>що приховано<br><em>під емаллю.</em></h1>
+      <p class="lead">3Dent — кабінет дентальної діагностики: панорамні знімки, 3D КЛКТ та прицільна рентгенографія для точного діагнозу ще до початку лікування.</p>
+      <div class="hero-actions">
+        <a class="btn btn-brass" href="#contacts">Записатися на діагностику</a>
+        <div class="rating-badge">
+          <span class="stars">★★★★★</span>
+          <span class="num">5.0</span>
+          <span class="cnt">· 383 відгуки Google</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scan-stage" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <path class="arc-layer arc-1" d="M60,240 Q60,80 200,80 Q340,80 340,240" />
+        <path class="arc-layer arc-2" d="M45,255 Q45,65 200,65 Q355,65 355,255" />
+        <path class="arc-layer arc-3" d="M75,225 Q75,95 200,95 Q325,95 325,225" />
+        <g class="tick">
+          <line x1="60" y1="240" x2="60" y2="255" />
+          <line x1="120" y1="130" x2="112" y2="142" />
+          <line x1="200" y1="80" x2="200" y2="65" />
+          <line x1="280" y1="130" x2="288" y2="142" />
+          <line x1="340" y1="240" x2="340" y2="255" />
+        </g>
+      </svg>
+      <div class="scan-line"></div>
+      <div class="scan-caption">панорамне сканування · 0.3мм зріз</div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <div>вул. 200-річчя Кривого Рогу, 8 · <b>Кривий Ріг</b></div>
+    <div>Пн–Сб <b>09:00–19:00</b></div>
+    <div><b>096 077 08 10</b></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Послуги</div>
+      <h2>Діагностика будь-якої складності</h2>
+      <p>Від разового прицільного знімка до повної об'ємної КЛКТ-реконструкції щелепи — обираєте те дослідження, яке призначив лікар.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="tag">OPG</div>
+        <h3>Панорамний знімок</h3>
+        <p>Огляд усіх зубів, коренів і щелепних кісток на одному знімку — базова діагностика перед лікуванням.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="tag">CBCT</div>
+        <h3>3D КЛКТ томографія</h3>
+        <p>Об'ємна реконструкція для імплантації, складного видалення та ендодонтичного лікування.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="tag">RVG</div>
+        <h3>Прицільний знімок</h3>
+        <p>Точна діагностика одного зуба — контроль лікування каналів, оцінка стану кореня.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="tag">TRG</div>
+        <h3>Телерентгенографія</h3>
+        <p>Знімок для ортодонтичного планування — оцінка прикусу та положення щелеп.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="tag">SEG</div>
+        <h3>Сегментація КТ</h3>
+        <p>Побудова 3D-моделі щелепи для хірургічного або ортопедичного планування.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="tag">CONS</div>
+        <h3>Опис і консультація</h3>
+        <p>Письмовий висновок рентгенолога та роз'яснення знімків зрозумілою мовою.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="precision">
+  <div class="wrap split">
+    <div class="split-visual reveal" aria-hidden="true">
+      <svg viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6FA8A3" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#6FA8A3" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="300" height="375" fill="#0D2436"/>
+        <g stroke="#2C4E63" stroke-width="1" opacity="0.6">
+          <line x1="0" y1="60" x2="300" y2="60"/>
+          <line x1="0" y1="120" x2="300" y2="120"/>
+          <line x1="0" y1="180" x2="300" y2="180"/>
+          <line x1="0" y1="240" x2="300" y2="240"/>
+          <line x1="0" y1="300" x2="300" y2="300"/>
+        </g>
+        <path d="M40,290 Q40,150 150,150 Q260,150 260,290" fill="none" stroke="#C9A961" stroke-width="1.5" opacity="0.9"/>
+        <path d="M25,300 Q25,130 150,130 Q275,130 275,300" fill="none" stroke="#6FA8A3" stroke-width="1" opacity="0.5"/>
+        <rect x="0" y="0" width="300" height="375" fill="url(#fade)"/>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow reveal">Обладнання</div>
+      <h2 class="reveal">Точність, яку видно на знімку</h2>
+      <p class="reveal" style="color:var(--muted); max-width:50ch; margin-top:16px;">
+        Цифрові сенсори останнього покоління та низькодозний конусно-променевий томограф дають чітке зображення
+        при мінімальному променевому навантаженні — знімок готовий за кілька хвилин, висновок видається одразу.
+      </p>
+      <div class="stat-row reveal">
+        <div class="stat"><b>5.0</b><span>рейтинг Google</span></div>
+        <div class="stat"><b>383</b><span>відгуки пацієнтів</span></div>
+        <div class="stat"><b>0.3мм</b><span>товщина зрізу КЛКТ</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap" style="padding:92px 0 0;">
+    <div class="section-head reveal">
+      <div class="eyebrow">Як це працює</div>
+      <h2>Від запису до висновку — за один візит</h2>
+    </div>
+  </div>
+  <div class="process-list">
+    <div class="process-item reveal">
+      <div class="idx mono">01</div>
+      <h3>Запис</h3>
+      <p>Телефонуєте або пишете нам — підбираємо зручний час без очікування.</p>
+    </div>
+    <div class="process-item reveal">
+      <div class="idx mono">02</div>
+      <h3>Знімок</h3>
+      <p>Дослідження займає від 30 секунд до кількох хвилин, залежно від типу.</p>
+    </div>
+    <div class="process-item reveal">
+      <div class="idx mono">03</div>
+      <h3>Висновок</h3>
+      <p>Лікар-рентгенолог описує знімок і пояснює результат людською мовою.</p>
+    </div>
+    <div class="process-item reveal">
+      <div class="idx mono">04</div>
+      <h3>Знімок на руки</h3>
+      <p>Забираєте файл цифровим або друкованим — для будь-якого лікаря.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center; color:#C9A961;">Запис на діагностику</div>
+    <h2 class="reveal">Дізнайтеся точний діагноз<br>ще до прийому лікаря</h2>
+    <p class="reveal" style="margin-left:auto; margin-right:auto;">Зателефонуйте — підберемо час сьогодні або завтра.</p>
+    <a class="btn btn-brass reveal" href="tel:+380960770810">Зателефонувати: 096 077 08 10</a>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>3Dent</h4>
+        <p style="color:#F5F6F2; font-family:'Marcellus',serif; font-size:18px; margin-bottom:14px;">Ювілейна Дентальна Діагностика</p>
+        <p>Стоматологічна рентгенографія у Кривому Розі. Панорамні знімки, 3D КЛКТ, прицільна діагностика.</p>
+      </div>
+      <div>
+        <h4>Контакти</h4>
+        <a href="tel:+380960770810">096 077 08 10</a>
+        <p>просп. 200-річчя Кривого Рогу, 8</p>
+        <p>Кривий Ріг, 50000</p>
+      </div>
+      <div>
+        <h4>Графік роботи</h4>
+        <p>Пн–Сб: 09:00–19:00</p>
+        <p>Нд: вихідний</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 3Dent — Дентальна діагностика</span>
+      <span>5.0 ★ на основі 383 відгуків Google</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
